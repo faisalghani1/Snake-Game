@@ -36,23 +36,11 @@ let snake = [
     y: 3,
   },
 
-  // {
-  //   x: 1,
-  //   y: 4,
-  // },
-  // {
-  //   x: 1,
-  //   y: 5,
-  // },
 ];
 
 let direction = "down";
 
-// for (let i = 0; i < rows * cols; i++) {
-//   const block = document.createElement("div");
-//   block.classList.add("block");
-//   board.appendChild(block);
-// }
+
 
 for (let row = 0; row < rows; row++) {
   for (let col = 0; col < cols; col++) {
@@ -68,7 +56,6 @@ function render() {
 
   blocks[`${food.x}-${food.y}`].classList.add("food");
 
-  // blocks[`${food.x}-${food.y}`].innerText = "+10";
 
   if (direction === "left") {
     head = { x: snake[0].x, y: snake[0].y - 1 };
@@ -97,7 +84,6 @@ function render() {
   if (head.x == food.x && head.y == food.y) {
     blocks[`${food.x}-${food.y}`].classList.remove("food");
 
-    // blocks[`${food.x}-${food.y}`].innerText = "";
 
     food = {
       x: Math.floor(Math.random() * rows),
@@ -111,7 +97,6 @@ function render() {
 
     if (score > highScore) {
       highScore = score;
-      //   highScoreElement.innerText = score;
       localStorage.setItem("highScore", highScore.toString());
     }
   }
